@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspection Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="task-form">
+        <h1>Inspection Form</h1>
+
+        <form action="/save_inspection" method="POST">
+
+            <input type="text" name="task_id" placeholder="رقم البلاغ" required>
+            <input type="text" name="unit" placeholder="رقم الوحدة" required>
+            <input type="text" name="technician" placeholder="اسم الفني" required>
+
+            <textarea name="issue" placeholder="وصف الحالة"></textarea>
+            <textarea name="diagnosis" placeholder="التشخيص الفني"></textarea>
+            <textarea name="materials" placeholder="الخامات المطلوبة"></textarea>
+
+            <select name="status">
+                <option>حالة التنفيذ</option>
+                <option>جاهز للتنفيذ</option>
+                <option>يحتاج خامات</option>
+                <option>مؤجل</option>
+            </select>
+
+            <button type="submit">حفظ المعاينة</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

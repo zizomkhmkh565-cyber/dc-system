@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.C Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>D.C Task Management</h1>
+
+        <h2>Add New Task</h2>
+
+        <form action="/add_task" method="POST">
+            <input type="text" name="task_id" placeholder="Task ID" required>
+            <input type="text" name="unit" placeholder="Unit Number" required>
+
+            <select name="department">
+                <option>اختر القسم</option>
+                <option>كهرباء</option>
+                <option>سباكة</option>
+                <option>تكييف</option>
+                <option>مدني</option>
+            </select>
+
+            <input type="text" name="issue" placeholder="Issue Description" required>
+
+            <button type="submit">حفظ البلاغ</button>
+        </form>
+
+        <br><br>
+
+        <h2>Task List</h2>
+
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <th>Task ID</th>
+                <th>Unit</th>
+                <th>Department</th>
+                <th>Issue</th>
+            </tr>
+
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.unit }}</td>
+                <td>{{ task.department }}</td>
+                <td>{{ task.issue }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

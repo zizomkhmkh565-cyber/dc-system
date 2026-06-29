@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.C Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>D.C Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Open Tasks</h2>
+                <p>{{ open_tasks }}</p>
+            </div>
+
+            <div class="card">
+                <h2>High Priority</h2>
+                <p>{{ high_priority }}</p>
+            </div>
+
+            <div class="card">
+                <h2>DLP Cases</h2>
+                <p>{{ dlp_cases }}</p>
+            </div>
+
+            <div class="card">
+                <h2>Completed</h2>
+                <p>{{ completed }}</p>
+            </div>
+
+        </div>
+
+        <br>
+
+        <a href="/tasks">
+            <button>View Tasks</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
